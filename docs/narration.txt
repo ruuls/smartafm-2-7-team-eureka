@@ -1,0 +1,9 @@
+00:00 | This simulated microscope image shows two raised features. Only one is real. Can we tell which one, just by changing how hard the probe presses?
+00:12 | Team Eureka built a digital twin of an atomic force microscope. The left feature is a bump. The disk on the right is flat, but stiffer than its surroundings.
+00:25 | We simulate a damped cantilever. The surface attracts the tip across a small gap, then resists indentation. A feedback controller adjusts the scanner height after every cycle.
+00:38 | In contact mode, the tip sinks deeper into soft material. At two nanonewtons, crossing onto the stiffer material creates an apparent step of nearly point seven nanometers.
+00:51 | Now scan twice. Raise the load from one to four nanonewtons. The false step more than doubles. That change gives us a way to separate stiffness from height.
+01:04 | We combine the two scans using the elastic contact law. The disk almost disappears. Across the image, the root mean square error falls from one hundred fifty one to thirty three picometers.
+01:19 | Speed matters too. At two hundred micrometers per second, the scanner falls behind. Reverse direction, and the peaks shift the other way. Narrow features are especially hard to track.
+01:33 | In tapping mode, we hold the same oscillation amplitude over both materials. The stiffer surface still produces a much larger peak force, nearly twelve nanonewtons.
+01:46 | Run the Python experiment locally to reproduce every comparison. These are simulations. The correction assumes elastic contact and known, uniform adhesion. Testing it on a real microscope is the next step.
