@@ -1,0 +1,9 @@
+00:00 | Two bright spots appear in this simulated atomic force microscope scan. Only one is raised. Can we identify it by changing the force on the probe?
+00:12 | We start with two independent maps. The first specifies surface height. The second gives the reduced elastic modulus. The disk is six times stiffer than the surrounding material.
+00:25 | We integrate a damped oscillator using fourth order numerical integration, with ninety six steps per cycle. At a distance, the tip feels attraction. In contact, elastic repulsion also acts.
+00:38 | In contact mode, feedback holds the mean deflection at the target load divided by spring stiffness. The softer side indents more, creating a false step of nearly point seven nanometers.
+00:51 | Here is the key. Indentation scales with load plus adhesion, raised to the two thirds power. Raise the load from one to four nanonewtons and the false step more than doubles.
+01:04 | At each pixel we have two equations. Eliminating the material term leaves relative height. On this synthetic image, the root mean square error falls from one hundred fifty one to thirty three picometers.
+01:19 | At two hundred micrometers per second, feedback cannot track the narrow peaks. Reversing the scan reverses the shift. We reuse our earlier scan reversal algorithm to estimate lag from their phase difference.
+01:33 | In tapping mode, sine and cosine projections measure amplitude. Feedback holds it at four point eight nanometers, yet the stiffer sample experiences nearly twelve nanonewtons of peak force.
+01:46 | Run the Python tests and change the material maps yourself. The correction assumes known uniform adhesion and elastic contact. These are numerical checks. We still need experimental validation.

@@ -1,9 +1,11 @@
-00:00 | This simulated microscope image shows two raised features. Only one is real. Can we tell which one, just by changing how hard the probe presses?
-00:12 | Team Eureka built a digital twin of an atomic force microscope. The left feature is a bump. The disk on the right is flat, but stiffer than its surroundings.
-00:25 | We simulate a damped cantilever. The surface attracts the tip across a small gap, then resists indentation. A feedback controller adjusts the scanner height after every cycle.
-00:38 | In contact mode, the tip sinks deeper into soft material. At two nanonewtons, crossing onto the stiffer material creates an apparent step of nearly point seven nanometers.
-00:51 | Now scan twice. Raise the load from one to four nanonewtons. The false step more than doubles. That change gives us a way to separate stiffness from height.
-01:04 | We combine the two scans using the elastic contact law. The disk almost disappears. Across the image, the root mean square error falls from one hundred fifty one to thirty three picometers.
-01:19 | Speed matters too. At two hundred micrometers per second, the scanner falls behind. Reverse direction, and the peaks shift the other way. Narrow features are especially hard to track.
-01:33 | In tapping mode, we hold the same oscillation amplitude over both materials. The stiffer surface still produces a much larger peak force, nearly twelve nanonewtons.
-01:46 | Run the Python experiment locally to reproduce every comparison. These are simulations. The correction assumes elastic contact and known, uniform adhesion. Testing it on a real microscope is the next step.
+00:00 | Two bright spots appear in this simulated atomic force microscope scan. Only one is raised. Can we identify it by changing the force on the probe?
+00:12 | We start with two independent maps. The first specifies surface height. The second gives the reduced elastic modulus. The disk is six times stiffer than the surrounding material.
+00:25 | We integrate a damped oscillator using fourth order numerical integration, with ninety six steps per cycle. At a distance, the tip feels attraction. In contact, elastic repulsion also acts.
+00:38 | In contact mode, feedback holds the mean deflection at the target load divided by spring stiffness. The softer side indents more, creating a false step of nearly point seven nanometers.
+00:51 | Here is the key. Indentation scales with load plus adhesion, raised to the two thirds power. Raise the load from one to four nanonewtons and the false step more than doubles.
+01:04 | At each pixel we have two equations. Eliminating the material term leaves relative height. On this synthetic image, the root mean square error falls from one hundred fifty one to thirty three picometers.
+01:19 | At two hundred micrometers per second, feedback cannot track the narrow peaks. Reversing the scan reverses the shift. We reuse our earlier scan reversal algorithm to estimate lag from their phase difference.
+01:33 | In tapping mode, sine and cosine projections measure amplitude. Feedback holds it at four point eight nanometers, yet the stiffer sample experiences nearly twelve nanonewtons of peak force.
+01:46 | Every ten microseconds, the controller converts the measured error into a scanner command. The scanner has finite bandwidth. It moves only part of the way to that command before the next cycle.
+02:01 | On a new profile, we predict a third load from two scans. The prediction stays close even at high speed, but the recovered height gets much worse. Shared tracking errors can fool this test.
+02:16 | Run the Python tests and change the material maps yourself. The correction assumes known uniform adhesion and elastic contact. These are numerical checks. We still need experimental validation.

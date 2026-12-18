@@ -6,7 +6,7 @@ Can a flat patch look like a raised feature? This offline Python model predicts 
 
 ![Common height scale for the true surface, 1 and 4 nN contact scans and the recovered relief](results/comparison.png)
 
-[Project summary](docs/Eureka_AFM_2_7.pdf) · [Two-minute video](docs/Eureka_AFM_2_7.mp4) · [Narration](docs/narration.txt) · [Numerical results](results/metrics.json)
+[Project summary](docs/Eureka_AFM_2_7.pdf) · [Technical video, 2m30s](docs/Eureka_AFM_2_7.mp4) · [Short cut, 2m](docs/Eureka_120s.mp4) · [Narration](docs/narration.txt) · [Numerical results](results/metrics.json)
 
 ## Reproduce
 
@@ -17,6 +17,7 @@ git clone https://github.com/ruuls/smartafm-2-7-team-eureka.git
 cd smartafm-2-7-team-eureka
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
+python verify.py
 python eureka_afm.py --output runs/demo
 ```
 
@@ -92,3 +93,19 @@ This is a forward model with numerical tests. No physical instrument has been ca
 - [Source and contributions](PROVENANCE.md) records the Challenge 3.1 origin of the scan reversal estimator. There is no dependency on the SmartAFM service.
 
 **Team Eureka** · Kirubaharan Natarajan, Ragul Seetharaman, Swathiga Devi and Adithya Harish.
+
+## Independent inputs for judges
+
+Run `python verify.py` to generate a different 96-pixel surface from scratch. No archived signals are read. The profile has two Gaussian features with amplitudes 0.8 and 0.35 nm, a reduced modulus of 0.7 GPa and a 2.4 GPa patch at indices 45 through 63. We use scans at 1 and 4 nN to predict the scanner signal at 2 nN by linear interpolation in (load + 0.3 nN)^(2/3). The script generates the 2 nN scan only after prediction. This tests internal consistency within a single simulator.
+
+| Cycles/pixel | Adhesion | Predicted 2 nN scan RMSE (nm) | 1 nN height RMSE (nm) | Estimated height RMSE (nm) |
+| --- | --- | ---: | ---: | ---: |
+| 16 | 0.3 nN | 0.000948 | 0.137105 | 0.032423 |
+| 2 | 0.3 nN | 0.002180 | 0.218706 | 0.182293 |
+| 16 | 1.2 nN on patch, 0.3 elsewhere | 0.001798 | 0.094502 | 0.062721 |
+
+The solver never sees the true height as a feedback signal. The evaluator uses it to compute the final two error columns. Even an excellent prediction of a third scan can hide common tracking error across loads. This motivates checking reversal lag and repeating scans at longer dwell before interpreting apparent height.
+
+The 11 tests include independently computed static equilibria across 12 seeded combinations of radius, load, stiffness, adhesion and height. They also test vertical translation in both modes, actuator response at three bandwidths, free resonance and time-step sensitivity. These are team-defined checks. No hidden grading criteria or hardware calibration are assumed.
+
+**Contribution.** We combine a local instrument model with controlled load variation and a separate test for misleading agreement between scans. Existing work includes [dynamic AFM simulation](https://doi.org/10.3762/bjnano.6.36) and [deformation-induced topographic bias](https://doi.org/10.1039/D4SM01084A). The force law and controller are established methods. The 3.1 functions are used only for reversal diagnostics.
